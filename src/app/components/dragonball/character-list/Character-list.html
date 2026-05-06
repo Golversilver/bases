@@ -1,0 +1,37 @@
+        <h3>{{lista()}}</h3>
+        
+        <ol>
+           @for(character of characters(); track $index){
+              
+            <li>{{character.id}}, {{character.name}}, {{character.power}}</li>
+           }
+        </ol>
+
+        @for (personaje of characters(); track personaje.id; let i = $index; let esPrimero = $first; let esUltimo = $last; let total = $count) {
+          
+        @if( personaje.power > 500){
+
+            <div>
+                <strong>{{ i + 1 }}.</strong> {{ personaje.name }}
+               @if (esPrimero) {
+                    <span>👑 (Primer personaje)</span>
+                    }
+
+                @if (esUltimo){
+                    <span>(Utltimo personaje)</span>
+                
+                }
+            
+
+            <span [class.text-danger]="personaje.power > 38000" [class.text-info]="personaje.power <= 38000"> 
+                 <!-- <span [ngClass]="powerClasses()">  -->
+                    {{personaje.power}}
+                </span>
+
+
+            </div>
+
+            }<!--fin del if --> @else{
+                <a>es el mas feo</a>
+            }
+            }<!--fin del for -->

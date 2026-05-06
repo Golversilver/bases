@@ -1,0 +1,17 @@
+import { Injectable, signal } from '@angular/core';
+import { Character } from '../interfaces/character.interface';
+
+@Injectable({providedIn: 'root'})
+export class DragonBallService {
+    constructor() { }
+    
+    characters = signal<Character[]>([
+    {id: 1, name:"Goku", power: 39001 },
+    {id: 2, name:"Vegeta", power: 38000},
+    ]);
+
+    addCharacter(newCharacter: Character){
+    this.characters.update((list) => [...list, newCharacter])
+    }
+
+}

@@ -1,0 +1,6 @@
+
+
+<h3>Agregar: {{name()}} - {{power()}} </h3>
+<input type="text" class="form-control" [value]="name()" (input)="name.set(txtName.value)" #txtName>
+<input type="number" class="form-control mt-2" [value]="power()" (input)="power.set(+powerReference.value)" #powerReference>
+<button class="mt-2 btn btn-primary" (click)="AgregarPersonaje()"> Agregar</button>

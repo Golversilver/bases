@@ -1,0 +1,55 @@
+<h1>dragonball page</h1>
+
+<hr />
+
+<section class="row">
+    <div class="col-12 col-sm-6">
+        <h3>Agregar: {{name()}} - {{power()}} </h3>
+        <input type="text" class="form-control" [value]="name()" (input)="name.set(txtName.value)" #txtName>
+        <input type="number" class="form-control mt-2" [value]="power()" (input)="power.set(+powerReference.value)" #powerReference>
+
+         <button class="mt-2 btn btn-primary" (click)="AgregarPersonaje()"> Agregar</button>
+
+    </div>
+
+    <div class="col-12 col-sm-6">
+        <h3>Listado</h3>
+        
+        <ol>
+           @for(character of characters(); track $index){
+              
+            <li>{{character.id}}, {{character.name}}, {{character.power}}</li>
+           }
+        </ol>
+
+        @for (personaje of characters(); track personaje.id; let i = $index; let esPrimero = $first; let esUltimo = $last; let total = $count) {
+          
+        @if( personaje.power > 500){
+
+            <div>
+                <strong>{{ i + 1 }}.</strong> {{ personaje.name }}
+               @if (esPrimero) {
+                    <span>👑 (Primer personaje)</span>
+                    }
+
+                @if (esUltimo){
+                    <span>(Utltimo personaje)</span>
+                
+                }
+            
+
+            <span [class.text-danger]="personaje.power > 38000" [class.text-info]="personaje.power <= 38000"> 
+                 <!-- <span [ngClass]="powerClasses()">  -->
+                    {{personaje.power}}
+                </span>
+
+
+            </div>
+
+            }<!--fin del if --> @else{
+                <a>es el mas feo</a>
+            }
+            }<!--fin del for -->
+
+    </div>
+</section>
